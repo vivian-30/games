@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuritics Gaming Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c2d, #000);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background effects */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 195, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(191, 0, 255, 0.1) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glowing particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 195, 255, 0.7);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+            box-shadow: 0 0 15px rgba(0, 195, 255, 0.8);
+        }
+
+        .particle:nth-child(2n) {
+            background: rgba(191, 0, 255, 0.7);
+            box-shadow: 0 0 15px rgba(191, 0, 255, 0.8);
+        }
+
+        /* Header styling */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 10, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 195, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #00c3ff, #bf00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #00c3ff;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.7);
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00c3ff, #bf00ff);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 100px 5% 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00c3ff, #bf00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(191, 0, 255, 0.5);
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: #b0b0ff;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #00c3ff, #bf00ff);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(191, 0, 255, 0.5);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(191, 0, 255, 0.8);
+        }
+
+        .cta-button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .cta-button:hover::after {
+            left: 100%;
+        }
+
+        /* Games section */
+        .games-section {
+            padding: 60px 5% 100px;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, #00c3ff, #bf00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .game-card {
+            background: rgba(20, 20, 50, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(0, 195, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 195, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(191, 0, 255, 0.4);
+        }
+
+        .game-card::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00c3ff, #bf00ff, #00c3ff);
+            z-index: -1;
+            border-radius: 22px;
+        }
+
+        .game-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #00c3ff;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+            display: flex;
+            align-items: center;
+        }
+
+        .game-title i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+
+        .game-description {
+            color: #b0b0ff;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            flex-grow: 1;
+        }
+
+        .game-ui {
+            background: rgba(0, 0, 20, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 195, 255, 0.2);
+            position: relative;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Game specific UI elements */
+        /* Memory Matrix Game */
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a1a5a, #0d0d3d);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(0, 195, 255, 0.3);
+            color: transparent;
+            position: relative;
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, #00c3ff, #bf00ff);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #00ffaa, #00c3ff);
+            color: white;
+            border-color: rgba(0, 255, 170, 0.5);
+        }
+
+        /* Space Invaders Game */
+        .invaders-game {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background: linear-gradient(to bottom, #0a0a2a, #000016);
+        }
+
+        .player {
+            position: absolute;
+            bottom: 20px;
+            width: 50px;
+            height: 30px;
+            background: linear-gradient(90deg, #00c3ff, #bf00ff);
+            border-radius: 10px 10px 0 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bullet {
+            position: absolute;
+            width: 5px;
+            height: 15px;
+            background: #00ffaa;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .invader {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff00aa, #bf00ff);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff00aa;
+        }
+
+        /* Neon Pong Game */
+        .pong-game {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background: linear-gradient(to bottom, #0a0a2a, #000016);
+        }
+
+        .paddle {
+            position: absolute;
+            width: 15px;
+            height: 80px;
+            background: linear-gradient(to bottom, #00c3ff, #bf00ff);
+            border-radius: 5px;
+        }
+
+        .paddle-left {
+            left: 20px;
+        }
+
+        .paddle-right {
+            right: 20px;
+        }
+
+        .pong-ball {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #00ffaa, #00c3ff);
+            border-radius: 50%;
+        }
+
+        /* Cyber Runner Game */
+        .runner-game {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background: linear-gradient(to bottom, #0a0a2a, #000016);
+        }
+
+        .runner {
+            position: absolute;
+            bottom: 50px;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to bottom, #bf00ff, #00c3ff);
+            left: 100px;
+        }
+
+        .obstacle {
+            position: absolute;
+            background: linear-gradient(to bottom, #ff00aa, #bf00ff);
+            bottom: 50px;
+        }
+
+        /* Galaxy Defender Game */
+        .defender-game {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background: linear-gradient(to bottom, #0a0a2a, #000016);
+        }
+
+        .ship {
+            position: absolute;
+            bottom: 20px;
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(to right, #00c3ff, #bf00ff);
+            clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .alien {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff00aa, #bf00ff);
+            clip-path: polygon(50% 0%, 100% 25%, 80% 100%, 20% 100%, 0% 25%);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .control-btn {
+            padding: 10px 25px;
+            background: rgba(0, 0, 30, 0.8);
+            border: 1px solid rgba(0, 195, 255, 0.5);
+            color: #00c3ff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(0, 195, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+        }
+
+        /* Stats and messages */
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .stat {
+            font-size: 1.1rem;
+            color: #00c3ff;
+        }
+
+        .game-message {
+            font-size: 1.5rem;
+            color: #00ffaa;
+            text-align: center;
+            margin: 10px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 195, 255, 0.2);
+            color: #b0b0ff;
+            background: rgba(10, 10, 40, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #b0b0ff;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #00c3ff;
+            text-shadow: 0 0 15px rgba(0, 195, 255, 0.8);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(20px, 20px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 5px rgba(0, 195, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(191, 0, 255, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 5px rgba(0, 195, 255, 0.5);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .games-container {
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .game-card {
+                min-height: auto;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background particles -->
+    <div class="particles"></div>
+
+    <header>
+        <div class="logo">FUTURITICS</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Games</a></li>
+                <li><a href="#">Leaderboards</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>NEON GAMING EXPERIENCE</h1>
+        <p>Welcome to Futuritics - where cutting-edge design meets immersive gameplay. Explore our collection of futuristic games powered by neon energy!</p>
+        <button class="cta-button">EXPLORE GAMES</button>
+    </section>
+
+    <section class="games-section">
+        <h2 class="section-title">PLAYABLE GAMES</h2>
+        <div class="games-container">
+            <!-- Memory Matrix Game -->
+            <div class="game-card">
+                <h3 class="game-title"><i class="fas fa-brain"></i> NEON MEMORY MATRIX</h3>
+                <p class="game-description">Test your memory with this futuristic matching game. Find pairs of neon symbols to clear the board! The faster you match all pairs, the higher your score.</p>
+                
+                <div class="game-ui">
+                    <div class="game-stats">
+                        <div class="stat">Moves: <span id="moves">0</span></div>
+                        <div class="stat">Pairs: <span id="pairs">0</span>/8</div>
+                        <div class="stat">Time: <span id="time">0</span>s</div>
+                    </div>
+                    <div id="message" class="game-message"></div>
+                    <div class="memory-board" id="memory-board">
+                        <!-- Cards will be generated by JavaScript -->
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn" id="reset-memory">Reset Game</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Space Invaders Game -->
+            <div class="game-card">
+                <h3 class="game-title"><i class="fas fa-rocket"></i> QUANTUM INVADERS</h3>
+                <p class="game-description">Defend the neon frontier against alien invaders! Move with arrow keys and shoot with spacebar. Survive as long as you can and achieve the highest score!</p>
+                
+                <div class="game-ui">
+                    <div class="game-stats">
+                        <div class="stat">Score: <span id="score">0</span></div>
+                        <div class="stat">Level: <span id="level">1</span></div>
+                        <div class="stat">Lives: <span id="lives">3</span></div>
+                    </div>
+                    <div id="invaders-message" class="game-message">Press Start to Play!</div>
+                    <div class="invaders-game" id="invaders-game">
+                        <div class="player" id="player"></div>
+                        <!-- Invaders and bullets will be generated by JavaScript -->
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn" id="start-invaders">Start Game</button>
+                        <button class="control-btn" id="reset-invaders">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neon Pong Game -->
+            <div class="game-card">
+                <h3 class="game-title"><i class="fas fa-table-tennis"></i> NEON PONG</h3>
+                <p class="game-description">A futuristic twist on the classic arcade game. Control your paddle with W/S for left and Up/Down for right. First to 5 points wins!</p>
+                
+                <div class="game-ui">
+                    <div class="game-stats">
+                        <div class="stat">Player 1: <span id="player1-score">0</span></div>
+                        <div class="stat">Player 2: <span id="player2-score">0</span></div>
+                        <div class="stat">Speed: <span id="pong-speed">5</span></div>
+                    </div>
+                    <div id="pong-message" class="game-message">Press Start to Play!</div>
+                    <div class="pong-game" id="pong-game">
+                        <div class="paddle paddle-left" id="paddle-left"></div>
+                        <div class="paddle paddle-right" id="paddle-right"></div>
+                        <div class="pong-ball" id="pong-ball"></div>
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn" id="start-pong">Start Game</button>
+                        <button class="control-btn" id="reset-pong">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cyber Runner Game -->
+            <div class="game-card">
+                <h3 class="game-title"><i class="fas fa-running"></i> CYBER RUNNER</h3>
+                <p class="game-description">Navigate through a neon cyberpunk landscape. Jump over obstacles with the spacebar. The longer you survive, the faster the game gets!</p>
+                
+                <div class="game-ui">
+                    <div class="game-stats">
+                        <div class="stat">Score: <span id="runner-score">0</span></div>
+                        <div class="stat">Speed: <span id="runner-speed">5</span></div>
+                        <div class="stat">Obstacles: <span id="obstacles-passed">0</span></div>
+                    </div>
+                    <div id="runner-message" class="game-message">Press Start to Play!</div>
+                    <div class="runner-game" id="runner-game">
+                        <div class="runner" id="runner"></div>
+                        <!-- Obstacles will be generated by JavaScript -->
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn" id="start-runner">Start Game</button>
+                        <button class="control-btn" id="reset-runner">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galaxy Defender Game -->
+            <div class="game-card">
+                <h3 class="game-title"><i class="fas fa-space-shuttle"></i> GALAXY DEFENDER</h3>
+                <p class="game-description">Defend your galaxy from alien invaders. Move with arrow keys and shoot with spacebar. Survive as many waves as possible!</p>
+                
+                <div class="game-ui">
+                    <div class="game-stats">
+                        <div class="stat">Score: <span id="defender-score">0</span></div>
+                        <div class="stat">Wave: <span id="wave">1</span></div>
+                        <div class="stat">Aliens: <span id="aliens-left">0</span></div>
+                    </div>
+                    <div id="defender-message" class="game-message">Press Start to Play!</div>
+                    <div class="defender-game" id="defender-game">
+                        <div class="ship" id="ship"></div>
+                        <!-- Aliens and bullets will be generated by JavaScript -->
+                    </div>
+                    <div class="controls">
+                        <button class="control-btn" id="start-defender">Start Game</button>
+                        <button class="control-btn" id="reset-defender">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2023 Futuritics Gaming Hub. All rights reserved in the neon dimension.</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Create background particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size and position
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Memory Matrix Game
+        const memoryGame = {
+            cards: ['🚀', '🛸', '👾', '🤖', '🔮', '💫', '🌌', '⚡'],
+            flippedCards: [],
+            matchedPairs: 0,
+            moves: 0,
+            startTime: 0,
+            timer: null,
+            gameBoard: document.getElementById('memory-board'),
+            movesElement: document.getElementById('moves'),
+            pairsElement: document.getElementById('pairs'),
+            timeElement: document.getElementById('time'),
+            messageElement: document.getElementById('message'),
+            resetButton: document.getElementById('reset-memory'),
+            
+            init: function() {
+                this.createCards();
+                this.resetButton.addEventListener('click', () => this.resetGame());
+            },
+            
+            createCards: function() {
+                this.gameBoard.innerHTML = '';
+                let gameCards = [...this.cards, ...this.cards];
+                gameCards = this.shuffleArray(gameCards);
+                
+                gameCards.forEach((symbol, index) => {
+                    const card = document.createElement('div');
+                    card.classList.add('memory-card');
+                    card.dataset.symbol = symbol;
+                    card.dataset.index = index;
+                    card.textContent = symbol;
+                    card.addEventListener('click', () => this.flipCard(card));
+                    this.gameBoard.appendChild(card);
+                });
+            },
+            
+            shuffleArray: function(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            },
+            
+            flipCard: function(card) {
+                // Prevent flipping if already matched or already flipped
+                if (card.classList.contains('matched') || card.classList.contains('flipped') || this.flippedCards.length >= 2) {
+                    return;
+                }
+                
+                // Start timer on first move
+                if (this.moves === 0 && this.matchedPairs === 0) {
+                    this.startTimer();
+                }
+                
+                card.classList.add('flipped');
+                this.flippedCards.push(card);
+                
+                if (this.flippedCards.length === 2) {
+                    this.moves++;
+                    this.movesElement.textContent = this.moves;
+                    this.checkMatch();
+                }
+            },
+            
+            checkMatch: function() {
+                const [card1, card2] = this.flippedCards;
+                const symbol1 = card1.dataset.symbol;
+                const symbol2 = card2.dataset.symbol;
+                
+                if (symbol1 === symbol2) {
+                    // Match found
+                    setTimeout(() => {
+                        card1.classList.add('matched');
+                        card2.classList.add('matched');
+                        this.flippedCards = [];
+                        this.matchedPairs++;
+                        this.pairsElement.textContent = this.matchedPairs;
+                        
+                        if (this.matchedPairs === this.cards.length) {
+                            clearInterval(this.timer);
+                            const timeTaken = Math.floor((Date.now() - this.startTime) / 1000);
+                            this.messageElement.textContent = `You won in ${timeTaken} seconds with ${this.moves} moves!`;
+                        }
+                    }, 500);
+                } else {
+                    // Not a match
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        this.flippedCards = [];
+                    }, 1000);
+                }
+            },
+            
+            startTimer: function() {
+                this.startTime = Date.now();
+                this.timer = setInterval(() => {
+                    const seconds = Math.floor((Date.now() - this.startTime) / 1000);
+                    this.timeElement.textContent = seconds;
+                }, 1000);
+            },
+            
+            resetGame: function() {
+                clearInterval(this.timer);
+                this.flippedCards = [];
+                this.matchedPairs = 0;
+                this.moves = 0;
+                this.movesElement.textContent = '0';
+                this.pairsElement.textContent = '0';
+                this.timeElement.textContent = '0';
+                this.messageElement.textContent = '';
+                this.createCards();
+            }
+        };
+
+        // Space Invaders Game
+        const invadersGame = {
+            gameContainer: document.getElementById('invaders-game'),
+            player: document.getElementById('player'),
+            scoreElement: document.getElementById('score'),
+            levelElement: document.getElementById('level'),
+            livesElement: document.getElementById('lives'),
+            messageElement: document.getElementById('invaders-message'),
+            startButton: document.getElementById('start-invaders'),
+            resetButton: document.getElementById('reset-invaders'),
+            
+            gameRunning: false,
+            score: 0,
+            level: 1,
+            lives: 3,
+            playerX: 0,
+            playerSpeed: 8,
+            bullets: [],
+            invaders: [],
+            invaderRows: 2,
+            invaderCols: 5,
+            invaderSpeed: 1,
+            invaderDirection: 1,
+            gameWidth: 0,
+            gameHeight: 0,
+            gameLoopId: null,
+            
+            init: function() {
+                this.gameWidth = this.gameContainer.offsetWidth;
+                this.gameHeight = this.gameContainer.offsetHeight;
+                this.playerX = this.gameWidth / 2 - this.player.offsetWidth / 2;
+                this.updatePlayerPosition();
+                
+                this.startButton.addEventListener('click', () => this.startGame());
+                this.resetButton.addEventListener('click', () => this.resetGame());
+                
+                // Keyboard controls
+                document.addEventListener('keydown', (e) => {
+                    if (!this.gameRunning) return;
+                    
+                    if (e.key === 'ArrowLeft') {
+                        this.playerX = Math.max(0, this.playerX - this.playerSpeed);
+                    } else if (e.key === 'ArrowRight') {
+                        this.playerX = Math.min(this.gameWidth - this.player.offsetWidth, this.playerX + this.playerSpeed);
+                    } else if (e.key === ' ') {
+                        this.shoot();
+                    }
+                    
+                    this.updatePlayerPosition();
+                });
+            },
+            
+            startGame: function() {
+                if (this.gameRunning) return;
+                
+                this.gameRunning = true;
+                this.score = 0;
+                this.level = 1;
+                this.lives = 3;
+                this.bullets = [];
+                this.invaders = [];
+                this.scoreElement.textContent = '0';
+                this.levelElement.textContent = '1';
+                this.livesElement.textContent = '3';
+                this.messageElement.textContent = '';
+                
+                this.createInvaders();
+                this.gameLoop();
+            },
+            
+            createInvaders: function() {
+                const invaderSize = 40;
+                const spacing = 20;
+                const startX = (this.gameWidth - (this.invaderCols * (invaderSize + spacing) - spacing)) / 2;
+                
+                for (let row = 0; row < this.invaderRows; row++) {
+                    for (let col = 0; col < this.invaderCols; col++) {
+                        const invader = document.createElement('div');
+                        invader.classList.add('invader');
+                        invader.style.width = `${invaderSize}px`;
+                        invader.style.height = `${invaderSize}px`;
+                        invader.style.left = `${startX + col * (invaderSize + spacing)}px`;
+                        invader.style.top = `${50 + row * (invaderSize + spacing)}px`;
+                        this.gameContainer.appendChild(invader);
+                        this.invaders.push({
+                            element: invader,
+                            x: startX + col * (invaderSize + spacing),
+                            y: 50 + row * (invaderSize + spacing)
+                        });
+                    }
+                }
+            },
+            
+            updatePlayerPosition: function() {
+                this.player.style.left = `${this.playerX}px`;
+            },
+            
+            shoot: function() {
+                const bullet = document.createElement('div');
+                bullet.classList.add('bullet');
+                bullet.style.left = `${this.playerX + this.player.offsetWidth / 2 - 2.5}px`;
+                bullet.style.bottom = `${this.player.offsetHeight + 20}px`;
+                this.gameContainer.appendChild(bullet);
+                
+                this.bullets.push({
+                    element: bullet,
+                    x: this.playerX + this.player.offsetWidth / 2 - 2.5,
+                    y: this.player.offsetHeight + 20
+                });
+            },
+            
+            moveBullets: function() {
+                for (let i = this.bullets.length - 1; i >= 0; i--) {
+                    const bullet = this.bullets[i];
+                    bullet.y += 8;
+                    bullet.element.style.bottom = `${bullet.y}px`;
+                    
+                    // Remove bullet if it goes off screen
+                    if (bullet.y > this.gameContainer.offsetHeight) {
+                        bullet.element.remove();
+                        this.bullets.splice(i, 1);
+                        continue;
+                    }
+                    
+                    // Check for collisions with invaders
+                    for (let j = this.invaders.length - 1; j >= 0; j--) {
+                        const invader = this.invaders[j];
+                        if (
+                            bullet.x < invader.x + 40 &&
+                            bullet.x + 5 > invader.x &&
+                            bullet.y < invader.y + 40 &&
+                            bullet.y + 15 > invader.y
+                        ) {
+                            // Collision detected
+                            invader.element.remove();
+                            this.invaders.splice(j, 1);
+                            bullet.element.remove();
+                            this.bullets.splice(i, 1);
+                            
+                            this.score += 100;
+                            this.scoreElement.textContent = this.score;
+                            
+                            // Check if all invaders are defeated
+                            if (this.invaders.length === 0) {
+                                this.level++;
+                                this.levelElement.textContent = this.level;
+                                this.messageElement.textContent = 'LEVEL UP!';
+                                setTimeout(() => {
+                                    this.messageElement.textContent = '';
+                                    this.createInvaders();
+                                }, 2000);
+                            }
+                            
+                            break;
+                        }
+                    }
+                }
+            },
+            
+            moveInvaders: function() {
+                let changeDirection = false;
+                
+                for (const invader of this.invaders) {
+                    invader.x += this.invaderSpeed * this.invaderDirection;
+                    
+                    // Check if invader hits the edge
+                    if (invader.x <= 0 || invader.x >= this.gameWidth - 40) {
+                        changeDirection = true;
+                    }
+                    
+                    invader.element.style.left = `${invader.x}px`;
+                    
+                    // Check if invader reached the bottom
+                    if (invader.y > this.gameContainer.offsetHeight - 100) {
+                        this.lives--;
+                        this.livesElement.textContent = this.lives;
+                        
+                        if (this.lives <= 0) {
+                            this.messageElement.textContent = 'GAME OVER!';
+                            this.gameRunning = false;
+                        }
+                        
+                        break;
+                    }
+                }
+                
+                if (changeDirection) {
+                    this.invaderDirection *= -1;
+                    
+                    // Move invaders down
+                    for (const invader of this.invaders) {
+                        invader.y += 20;
+                        invader.element.style.top = `${invader.y}px`;
+                    }
+                }
+            },
+            
+            gameLoop: function() {
+                if (!this.gameRunning) {
+                    cancelAnimationFrame(this.gameLoopId);
+                    return;
+                }
+                
+                this.moveBullets();
+                this.moveInvaders();
+                
+                this.gameLoopId = requestAnimationFrame(() => this.gameLoop());
+            },
+            
+            resetGame: function() {
+                this.gameRunning = false;
+                cancelAnimationFrame(this.gameLoopId);
+                this.score = 0;
+                this.level = 1;
+                this.lives = 3;
+                this.bullets = [];
+                this.invaders = [];
+                this.scoreElement.textContent = '0';
+                this.levelElement.textContent = '1';
+                this.livesElement.textContent = '3';
+                this.messageElement.textContent = 'Press Start to Play!';
+                
+                // Remove all invaders and bullets
+                document.querySelectorAll('.invader, .bullet').forEach(el => el.remove());
+            }
+        };
+
+        // Neon Pong Game
+        const pongGame = {
+            gameContainer: document.getElementById('pong-game'),
+            paddleLeft: document.getElementById('paddle-left'),
+            paddleRight: document.getElementById('paddle-right'),
+            ball: document.getElementById('pong-ball'),
+            player1ScoreElement: document.getElementById('player1-score'),
+            player2ScoreElement: document.getElementById('player2-score'),
+            speedElement: document.getElementById('pong-speed'),
+            messageElement: document.getElementById('pong-message'),
+            startButton: document.getElementById('start-pong'),
+            resetButton: document.getElementById('reset-pong'),
+            
+            gameRunning: false,
+            player1Score: 0,
+            player2Score: 0,
+            ballX: 0,
+            ballY: 0,
+            ballSpeedX: 5,
+            ballSpeedY: 5,
+            paddleSpeed: 8,
+            gameWidth: 0,
+            gameHeight: 0,
+            gameLoopId: null,
+            
+            init: function() {
+                this.gameWidth = this.gameContainer.offsetWidth;
+                this.gameHeight = this.gameContainer.offsetHeight;
+                
+                this.startButton.addEventListener('click', () => this.startGame());
+                this.resetButton.addEventListener('click', () => this.resetGame());
+                
+                // Keyboard controls
+                document.addEventListener('keydown', (e) => {
+                    if (!this.gameRunning) return;
+                    
+                    // Player 1 (Left paddle - W/S)
+                    if (e.key === 'w') {
+                        this.movePaddle(this.paddleLeft, -this.paddleSpeed);
+                    } else if (e.key === 's') {
+                        this.movePaddle(this.paddleLeft, this.paddleSpeed);
+                    }
+                    
+                    // Player 2 (Right paddle - Arrow Up/Down)
+                    if (e.key === 'ArrowUp') {
+                        this.movePaddle(this.paddleRight, -this.paddleSpeed);
+                    } else if (e.key === 'ArrowDown') {
+                        this.movePaddle(this.paddleRight, this.paddleSpeed);
+                    }
+                });
+            },
+            
+            startGame: function() {
+                if (this.gameRunning) return;
+                
+                this.gameRunning = true;
+                this.player1Score = 0;
+                this.player2Score = 0;
+                this.ballX = this.gameWidth / 2;
+                this.ballY = this.gameHeight / 2;
+                this.ballSpeedX = 5;
+                this.ballSpeedY = 5;
+                this.player1ScoreElement.textContent = '0';
+                this.player2ScoreElement.textContent = '0';
+                this.messageElement.textContent = '';
+                
+                // Position paddles
+                this.paddleLeft.style.top = `${(this.gameHeight - 80) / 2}px`;
+                this.paddleRight.style.top = `${(this.gameHeight - 80) / 2}px`;
+                
+                // Position ball
+                this.ball.style.left = `${this.ballX}px`;
+                this.ball.style.top = `${this.ballY}px`;
+                
+                this.gameLoop();
+            },
+            
+            movePaddle: function(paddle, direction) {
+                const currentTop = parseInt(paddle.style.top || 0);
+                const newTop = Math.max(0, Math.min(this.gameHeight - 80, currentTop + direction));
+                paddle.style.top = `${newTop}px`;
+            },
+            
+            moveBall: function() {
+                this.ballX += this.ballSpeedX;
+                this.ballY += this.ballSpeedY;
+                
+                // Update ball position
+                this.ball.style.left = `${this.ballX}px`;
+                this.ball.style.top = `${this.ballY}px`;
+                
+                // Top and bottom collisions
+                if (this.ballY <= 0 || this.ballY >= this.gameHeight - 20) {
+                    this.ballSpeedY = -this.ballSpeedY;
+                }
+                
+                // Paddle collisions
+                const paddleLeftRect = this.paddleLeft.getBoundingClientRect();
+                const paddleRightRect = this.paddleRight.getBoundingClientRect();
+                const ballRect = this.ball.getBoundingClientRect();
+                
+                if (
+                    ballRect.left <= paddleLeftRect.right &&
+                    ballRect.right >= paddleLeftRect.left &&
+                    ballRect.top <= paddleLeftRect.bottom &&
+                    ballRect.bottom >= paddleLeftRect.top
+                ) {
+                    this.ballSpeedX = -this.ballSpeedX;
+                    this.increaseSpeed();
+                }
+                
+                if (
+                    ballRect.right >= paddleRightRect.left &&
+                    ballRect.left <= paddleRightRect.right &&
+                    ballRect.top <= paddleRightRect.bottom &&
+                    ballRect.bottom >= paddleRightRect.top
+                ) {
+                    this.ballSpeedX = -this.ballSpeedX;
+                    this.increaseSpeed();
+                }
+                
+                // Score points
+                if (this.ballX <= 0) {
+                    this.player2Score++;
+                    this.player2ScoreElement.textContent = this.player2Score;
+                    this.resetBall();
+                }
+                
+                if (this.ballX >= this.gameWidth - 20) {
+                    this.player1Score++;
+                    this.player1ScoreElement.textContent = this.player1Score;
+                    this.resetBall();
+                }
+                
+                // Check for winner
+                if (this.player1Score >= 5 || this.player2Score >= 5) {
+                    this.messageElement.textContent = `Player ${this.player1Score > this.player2Score ? '1' : '2'} wins!`;
+                    this.gameRunning = false;
+                }
+            },
+            
+            resetBall: function() {
+                this.ballX = this.gameWidth / 2;
+                this.ballY = this.gameHeight / 2;
+                this.ballSpeedX = 5 * (Math.random() > 0.5 ? 1 : -1);
+                this.ballSpeedY = 5 * (Math.random() > 0.5 ? 1 : -1);
+                this.ball.style.left = `${this.ballX}px`;
+                this.ball.style.top = `${this.ballY}px`;
+            },
+            
+            increaseSpeed: function() {
+                // Slightly increase speed with each paddle hit
+                this.ballSpeedX *= 1.05;
+                this.ballSpeedY *= 1.05;
+                this.speedElement.textContent = Math.floor(Math.abs(this.ballSpeedX));
+            },
+            
+            gameLoop: function() {
+                if (!this.gameRunning) {
+                    cancelAnimationFrame(this.gameLoopId);
+                    return;
+                }
+                
+                this.moveBall();
+                this.gameLoopId = requestAnimationFrame(() => this.gameLoop());
+            },
+            
+            resetGame: function() {
+                this.gameRunning = false;
+                cancelAnimationFrame(this.gameLoopId);
+                this.player1Score = 0;
+                this.player2Score = 0;
+                this.player1ScoreElement.textContent = '0';
+                this.player2ScoreElement.textContent = '0';
+                this.speedElement.textContent = '5';
+                this.messageElement.textContent = 'Press Start to Play!';
+            }
+        };
+
+        // Cyber Runner Game
+        const runnerGame = {
+            gameContainer: document.getElementById('runner-game'),
+            runner: document.getElementById('runner'),
+            scoreElement: document.getElementById('runner-score'),
+            speedElement: document.getElementById('runner-speed'),
+            obstaclesElement: document.getElementById('obstacles-passed'),
+            messageElement: document.getElementById('runner-message'),
+            startButton: document.getElementById('start-runner'),
+            resetButton: document.getElementById('reset-runner'),
+            
+            gameRunning: false,
+            score: 0,
+            gameSpeed: 5,
+            obstacles: [],
+            isJumping: false,
+            jumpHeight: 150,
+            gameLoopId: null,
+            obstacleInterval: null,
+            gameWidth: 0,
+            gameHeight: 0,
+            
+            init: function() {
+                this.gameWidth = this.gameContainer.offsetWidth;
+                this.gameHeight = this.gameContainer.offsetHeight;
+                
+                this.startButton.addEventListener('click', () => this.startGame());
+                this.resetButton.addEventListener('click', () => this.resetGame());
+                
+                // Keyboard controls
+                document.addEventListener('keydown', (e) => {
+                    if (!this.gameRunning) return;
+                    
+                    if (e.key === ' ' && !this.isJumping) {
+                        this.jump();
+                    }
+                });
+            },
+            
+            startGame: function() {
+                if (this.gameRunning) return;
+                
+                this.gameRunning = true;
+                this.score = 0;
+                this.gameSpeed = 5;
+                this.obstacles = [];
+                this.isJumping = false;
+                this.scoreElement.textContent = '0';
+                this.speedElement.textContent = '5';
+                this.obstaclesElement.textContent = '0';
+                this.messageElement.textContent = '';
+                
+                // Position runner
+                this.runner.style.bottom = '50px';
+                
+                // Clear any existing obstacles
+                document.querySelectorAll('.obstacle').forEach(el => el.remove());
+                
+                // Start game loop
+                this.gameLoop();
+                
+                // Start generating obstacles
+                this.obstacleInterval = setInterval(() => {
+                    this.createObstacle();
+                }, 2000);
+            },
+            
+            jump: function() {
+                if (this.isJumping) return;
+                
+                this.isJumping = true;
+                let startBottom = 50;
+                let jumpHeight = 150;
+                let jumpDuration = 800;
+                let startTime = null;
+                
+                const jumpAnimation = (timestamp) => {
+                    if (!startTime) startTime = timestamp;
+                    const progress = timestamp - startTime;
+                    const percentage = Math.min(progress / jumpDuration, 1);
+                    
+                    // Parabolic jump motion
+                    const currentHeight = jumpHeight * Math.sin(percentage * Math.PI);
+                    this.runner.style.bottom = `${startBottom + currentHeight}px`;
+                    
+                    if (percentage < 1) {
+                        requestAnimationFrame(jumpAnimation);
+                    } else {
+                        this.isJumping = false;
+                    }
+                };
+                
+                requestAnimationFrame(jumpAnimation);
+            },
+            
+            createObstacle: function() {
+                if (!this.gameRunning) return;
+                
+                const obstacleHeight = Math.floor(Math.random() * 60) + 30;
+                const obstacle = document.createElement('div');
+                obstacle.classList.add('obstacle');
+                obstacle.style.width = '30px';
+                obstacle.style.height = `${obstacleHeight}px`;
+                obstacle.style.right = '0px';
+                obstacle.style.bottom = '50px';
+                this.gameContainer.appendChild(obstacle);
+                
+                this.obstacles.push({
+                    element: obstacle,
+                    x: this.gameWidth,
+                    passed: false
+                });
+            },
+            
+            moveObstacles: function() {
+                for (let i = this.obstacles.length - 1; i >= 0; i--) {
+                    const obstacle = this.obstacles[i];
+                    obstacle.x -= this.gameSpeed;
+                    obstacle.element.style.right = `${this.gameWidth - obstacle.x}px`;
+                    
+                    // Remove obstacles that are off-screen
+                    if (obstacle.x < -30) {
+                        obstacle.element.remove();
+                        this.obstacles.splice(i, 1);
+                        continue;
+                    }
+                    
+                    // Check for collision
+                    const runnerRect = this.runner.getBoundingClientRect();
+                    const obstacleRect = obstacle.element.getBoundingClientRect();
+                    
+                    if (
+                        runnerRect.right > obstacleRect.left &&
+                        runnerRect.left < obstacleRect.right &&
+                        runnerRect.top < obstacleRect.bottom &&
+                        runnerRect.bottom > obstacleRect.top
+                    ) {
+                        this.gameOver();
+                        return;
+                    }
+                    
+                    // Score point if obstacle passed
+                    if (!obstacle.passed && obstacle.x < this.gameWidth / 2) {
+                        obstacle.passed = true;
+                        this.score++;
+                        this.scoreElement.textContent = this.score;
+                        this.obstaclesElement.textContent = this.score;
+                        
+                        // Increase speed every 5 points
+                        if (this.score % 5 === 0) {
+                            this.gameSpeed += 1;
+                            this.speedElement.textContent = this.gameSpeed;
+                        }
+                    }
+                }
+            },
+            
+            gameOver: function() {
+                this.gameRunning = false;
+                clearInterval(this.obstacleInterval);
+                cancelAnimationFrame(this.gameLoopId);
+                this.messageElement.textContent = `Game Over! Score: ${this.score}`;
+            },
+            
+            gameLoop: function() {
+                if (!this.gameRunning) {
+                    cancelAnimationFrame(this.gameLoopId);
+                    return;
+                }
+                
+                this.moveObstacles();
+                this.gameLoopId = requestAnimationFrame(() => this.gameLoop());
+            },
+            
+            resetGame: function() {
+                this.gameRunning = false;
+                clearInterval(this.obstacleInterval);
+                cancelAnimationFrame(this.gameLoopId);
+                this.score = 0;
+                this.gameSpeed = 5;
+                this.obstacles = [];
+                this.scoreElement.textContent = '0';
+                this.speedElement.textContent = '5';
+                this.obstaclesElement.textContent = '0';
+                this.messageElement.textContent = 'Press Start to Play!';
+                
+                // Clear obstacles
+                document.querySelectorAll('.obstacle').forEach(el => el.remove());
+            }
+        };
+
+        // Galaxy Defender Game
+        const defenderGame = {
+            gameContainer: document.getElementById('defender-game'),
+            ship: document.getElementById('ship'),
+            scoreElement: document.getElementById('defender-score'),
+            waveElement: document.getElementById('wave'),
+            aliensElement: document.getElementById('aliens-left'),
+            messageElement: document.getElementById('defender-message'),
+            startButton: document.getElementById('start-defender'),
+            resetButton: document.getElementById('reset-defender'),
+            
+            gameRunning: false,
+            score: 0,
+            wave: 1,
+            shipX: 0,
+            shipSpeed: 8,
+            bullets: [],
+            aliens: [],
+            alienRows: 3,
+            alienCols: 6,
+            gameWidth: 0,
+            gameHeight: 0,
+            gameLoopId: null,
+            
+            init: function() {
+                this.gameWidth = this.gameContainer.offsetWidth;
+                this.gameHeight = this.gameContainer.offsetHeight;
+                this.shipX = this.gameWidth / 2 - this.ship.offsetWidth / 2;
+                this.updateShipPosition();
+                
+                this.startButton.addEventListener('click', () => this.startGame());
+                this.resetButton.addEventListener('click', () => this.resetGame());
+                
+                // Keyboard controls
+                document.addEventListener('keydown', (e) => {
+                    if (!this.gameRunning) return;
+                    
+                    if (e.key === 'ArrowLeft') {
+                        this.shipX = Math.max(0, this.shipX - this.shipSpeed);
+                    } else if (e.key === 'ArrowRight') {
+                        this.shipX = Math.min(this.gameWidth - this.ship.offsetWidth, this.shipX + this.shipSpeed);
+                    } else if (e.key === ' ') {
+                        this.shoot();
+                    }
+                    
+                    this.updateShipPosition();
+                });
+            },
+            
+            startGame: function() {
+                if (this.gameRunning) return;
+                
+                this.gameRunning = true;
+                this.score = 0;
+                this.wave = 1;
+                this.bullets = [];
+                this.aliens = [];
+                this.scoreElement.textContent = '0';
+                this.waveElement.textContent = '1';
+                this.messageElement.textContent = '';
+                
+                this.createAliens();
+                this.gameLoop();
+            },
+            
+            createAliens: function() {
+                const alienSize = 40;
+                const spacing = 15;
+                const startX = (this.gameWidth - (this.alienCols * (alienSize + spacing) - spacing)) / 2;
+                
+                for (let row = 0; row < this.alienRows; row++) {
+                    for (let col = 0; col < this.alienCols; col++) {
+                        const alien = document.createElement('div');
+                        alien.classList.add('alien');
+                        alien.style.width = `${alienSize}px`;
+                        alien.style.height = `${alienSize}px`;
+                        alien.style.left = `${startX + col * (alienSize + spacing)}px`;
+                        alien.style.top = `${30 + row * (alienSize + spacing)}px`;
+                        this.gameContainer.appendChild(alien);
+                        this.aliens.push({
+                            element: alien,
+                            x: startX + col * (alienSize + spacing),
+                            y: 30 + row * (alienSize + spacing)
+                        });
+                    }
+                }
+                this.aliensElement.textContent = this.aliens.length;
+            },
+            
+            updateShipPosition: function() {
+                this.ship.style.left = `${this.shipX}px`;
+            },
+            
+            shoot: function() {
+                const bullet = document.createElement('div');
+                bullet.classList.add('bullet');
+                bullet.style.left = `${this.shipX + this.ship.offsetWidth / 2 - 2.5}px`;
+                bullet.style.bottom = `${this.ship.offsetHeight + 20}px`;
+                this.gameContainer.appendChild(bullet);
+                
+                this.bullets.push({
+                    element: bullet,
+                    x: this.shipX + this.ship.offsetWidth / 2 - 2.5,
+                    y: this.ship.offsetHeight + 20
+                });
+            },
+            
+            moveBullets: function() {
+                for (let i = this.bullets.length - 1; i >= 0; i--) {
+                    const bullet = this.bullets[i];
+                    bullet.y -= 8;
+                    bullet.element.style.bottom = `${bullet.y}px`;
+                    
+                    // Remove bullet if it goes off screen
+                    if (bullet.y < 0) {
+                        bullet.element.remove();
+                        this.bullets.splice(i, 1);
+                        continue;
+                    }
+                    
+                    // Check for collisions with aliens
+                    for (let j = this.aliens.length - 1; j >= 0; j--) {
+                        const alien = this.aliens[j];
+                        if (
+                            bullet.x < alien.x + 40 &&
+                            bullet.x + 5 > alien.x &&
+                            bullet.y < alien.y + 40 &&
+                            bullet.y + 15 > alien.y
+                        ) {
+                            // Collision detected
+                            alien.element.remove();
+                            this.aliens.splice(j, 1);
+                            bullet.element.remove();
+                            this.bullets.splice(i, 1);
+                            
+                            this.score += 100;
+                            this.scoreElement.textContent = this.score;
+                            this.aliensElement.textContent = this.aliens.length;
+                            
+                            // Check if all aliens are defeated
+                            if (this.aliens.length === 0) {
+                                this.wave++;
+                                this.waveElement.textContent = this.wave;
+                                this.messageElement.textContent = 'WAVE CLEARED!';
+                                setTimeout(() => {
+                                    this.messageElement.textContent = '';
+                                    this.createAliens();
+                                }, 2000);
+                            }
+                            
+                            break;
+                        }
+                    }
+                }
+            },
+            
+            moveAliens: function() {
+                for (const alien of this.aliens) {
+                    // Move aliens down slowly
+                    alien.y += 0.5;
+                    alien.element.style.top = `${alien.y}px`;
+                    
+                    // Check if alien reached the bottom
+                    if (alien.y > this.gameContainer.offsetHeight - 100) {
+                        this.messageElement.textContent = 'GAME OVER!';
+                        this.gameRunning = false;
+                    }
+                }
+            },
+            
+            gameLoop: function() {
+                if (!this.gameRunning) {
+                    cancelAnimationFrame(this.gameLoopId);
+                    return;
+                }
+                
+                this.moveBullets();
+                this.moveAliens();
+                this.gameLoopId = requestAnimationFrame(() => this.gameLoop());
+            },
+            
+            resetGame: function() {
+                this.gameRunning = false;
+                cancelAnimationFrame(this.gameLoopId);
+                this.score = 0;
+                this.wave = 1;
+                this.bullets = [];
+                this.aliens = [];
+                this.scoreElement.textContent = '0';
+                this.waveElement.textContent = '1';
+                this.aliensElement.textContent = '0';
+                this.messageElement.textContent = 'Press Start to Play!';
+                
+                // Remove all aliens and bullets
+                document.querySelectorAll('.alien, .bullet').forEach(el => el.remove());
+            }
+        };
+
+        // Initialize everything when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            memoryGame.init();
+            invadersGame.init();
+            pongGame.init();
+            runnerGame.init();
+            defenderGame.init();
+            
+            // Set up game navigation
+            document.querySelector('.cta-button').addEventListener('click', () => {
+                document.querySelector('.games-section').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
